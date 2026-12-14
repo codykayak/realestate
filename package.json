@@ -8,6 +8,7 @@
     "build": "node scripts/build-pm-knowledge.mjs && vite build",
     "build:pm-knowledge": "node scripts/build-pm-knowledge.mjs",
     "lint": "eslint .",
+    "test:skip-trace": "node --test src/utils/skipTrace.test.js",
     "preview": "vite preview"
   },
   "dependencies": {

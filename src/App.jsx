@@ -26,6 +26,7 @@ import { saveLeads as lsSave, loadLeads as lsLoad, clearLeads as lsClear } from 
 import { useZoningData } from './hooks/useZoningData';
 import { useRegionalZoning } from './hooks/useRegionalZoning';
 import { useAuth } from './hooks/useAuth';
+import { auth } from './firebase';
 import { useFirestoreLeads } from './hooks/useFirestoreLeads';
 import { useOrgPool } from './hooks/useOrgPool';
 import { useSellerPortalSync } from './hooks/useSellerPortalSync';
@@ -439,6 +440,12 @@ export default function App() {
 
   const handleSkipGeocode = useCallback(() => { abortRef.current?.abort(); setGeocoding(false); }, []);
   const handleSelectLead  = useCallback((id) => setSelectedId((p) => (p === id ? null : id)), []);
+  const getIdToken = useCallback(async () => {
+    const current = auth.currentUser;
+    if (!current) throw new Error('Sign in required');
+    return current.getIdToken();
+  }, []);
+
   const handleUpdateLead  = useCallback((id, patch) => {
     setLeads((prev) => {
       const next = prev.map((l) => {
@@ -668,6 +675,7 @@ export default function App() {
                 onSyncPortal={syncPortal}
                 onViewInSheets={() => handleViewInSheets(selectedLead?.id)}
                 onShowInfo={() => setInfoModal({ lead: selectedLead })}
+                getIdToken={getIdToken}
               />
             </>
           )}
@@ -686,6 +694,7 @@ export default function App() {
             onViewOnMap={handleViewOnMap}
             onUpdateLead={handleUpdateLead}
             onShowInfo={(lead) => setInfoModal({ lead })}
+            getIdToken={getIdToken}
           />
         </div>
       )}
@@ -721,6 +730,7 @@ export default function App() {
             smsSending={activeSmsSending}
             smsError={activeSmsError}
             onShowInfo={(lead) => setInfoModal({ lead })}
+            getIdToken={getIdToken}
             emailTemplates={voipConfig?.emailTemplates ?? twilioConfig?.emailTemplates}
             agentName={dialerAgentName}
           />

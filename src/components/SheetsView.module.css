@@ -132,6 +132,14 @@
   color: #7ee8d8;
 }
 
+.check {
+  margin-top: 6px;
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+  accent-color: #58a6ff;
+}
+
 .dncBadge {
   font-size: 10px;
   font-weight: 700;
@@ -203,6 +211,7 @@
 .countBar {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 8px;
   padding: 7px 14px;
   border-bottom: 1px solid rgba(255,255,255,0.05);
