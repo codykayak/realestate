@@ -1,5 +1,6 @@
 import { useRef } from 'react';
 import SellerDealPanel from './SellerDealPanel';
+import SkipTraceControls from './SkipTraceControls';
 import styles from './LeadSidebar.module.css';
 
 const STATUS_OPTIONS = ['New', 'Contacted', 'Negotiating', 'Under Contract', 'Dead', 'Closed'];
@@ -31,7 +32,7 @@ const PRIORITY_FIELDS = [
   { key: 'mls',       label: 'MLS #' },
 ];
 
-export default function LeadSidebar({ lead, onClose, onUpdate, onSyncPortal, onViewInSheets, onShowInfo }) {
+export default function LeadSidebar({ lead, onClose, onUpdate, onSyncPortal, onViewInSheets, onShowInfo, getIdToken }) {
   const sheetRef = useRef(null);
 
   if (!lead) return null;
@@ -239,6 +240,12 @@ export default function LeadSidebar({ lead, onClose, onUpdate, onSyncPortal, onV
               </div>
             </div>
           )}
+
+          <SkipTraceControls
+            leads={[lead]}
+            onUpdateLead={onUpdate}
+            getIdToken={getIdToken}
+          />
 
           <SellerDealPanel lead={lead} onUpdate={onUpdate} onSyncPortal={onSyncPortal} />
 

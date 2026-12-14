@@ -5,6 +5,8 @@ import { DEFAULT_EMAIL_TEMPLATES } from '../utils/emailTemplates';
 import { openNativeSms, openNativeEmail } from '../utils/nativeContact';
 import { openQuoCall } from '../utils/quoContact';
 import { isSmsBlocked, isCallBlocked, complianceLabel } from '../utils/leadCompliance';
+import { preferredSmsPhone } from '../utils/skipTrace';
+import SkipTraceControls from './SkipTraceControls';
 import TxtNowSheet from './TxtNowSheet';
 import LeadActivityTimeline from './LeadActivityTimeline';
 import SellerDealPanel from './SellerDealPanel';
@@ -50,6 +52,7 @@ export default function DialerView({
   fetchLeadActivity,
   smsSending = false,
   smsError = null,
+  getIdToken,
   emailTemplates,
   agentName,
 }) {
@@ -124,10 +127,10 @@ export default function DialerView({
     setNote(lead?.notes ?? '');
     setLastOutcome(lead?.lastOutcome ?? null);
     setCalling(false);
-    setActivePhone(lead?.phone ?? lead?.phones?.[0]?.number ?? '');
+    setActivePhone(preferredSmsPhone(lead));
     setAppointmentAt(lead?.appointmentAt ? lead.appointmentAt.slice(0, 16) : '');
     setApptMsg(null);
-  }, [lead?.id]);
+  }, [lead?.id, lead?.skipTrace?.tracedAt]);
 
   const toggleFlag = useCallback((key) => {
     if (!lead) return;
@@ -520,6 +523,8 @@ export default function DialerView({
           </label>
         </div>
       </div>
+
+      <SkipTraceControls leads={lead ? [lead] : []} onUpdateLead={onUpdateLead} getIdToken={getIdToken} />
 
       {/* ── Phone + Call buttons ──────────────────────────────────────── */}
       <div className={`${styles.phoneSection} ${isCallBlocked(lead) ? styles.phoneSectionBlocked : ''}`}>

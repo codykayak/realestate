@@ -1,7 +1,8 @@
-import { useState, useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { exportLeadsCsv } from '../utils/exportLeads';
 import { complianceLabel } from '../utils/leadCompliance';
 import { sellerStageLabel } from '../utils/sellerPortal';
+import SkipTraceControls from './SkipTraceControls';
 import styles from './SheetsView.module.css';
 
 const STATUS_COLORS = {
@@ -42,11 +43,12 @@ function phoneCount(lead) {
   return 0;
 }
 
-export default function SheetsView({ leads, selectedId, isTeamMode, onDialLead, onSelectLead, onViewOnMap, onUpdateLead, onShowInfo }) {
+export default function SheetsView({ leads, selectedId, isTeamMode, onDialLead, onSelectLead, onViewOnMap, onUpdateLead, onShowInfo, getIdToken }) {
   const [search,   setSearch]   = useState('');
   const [sort,     setSort]     = useState('distress_desc');
   const [showSort, setShowSort] = useState(false);
   const [pipeline, setPipeline] = useState('all');
+  const [checked, setChecked]   = useState(() => new Set());
 
   const sorted = useMemo(() => {
     let list = [...leads];
@@ -167,6 +169,15 @@ export default function SheetsView({ leads, selectedId, isTeamMode, onDialLead, 
           {sorted.length} of {leads.length} properties
         </span>
         {(search || pipeline !== 'all') && <span className={styles.countFilter}>filtered</span>}
+        {checked.size > 0 && (
+          <SkipTraceControls
+            leads={leads.filter((lead) => checked.has(lead.id))}
+            onUpdateLead={onUpdateLead}
+            getIdToken={getIdToken}
+            label="Skip trace selected"
+            compact
+          />
+        )}
       </div>
 
       {/* ── List ──────────────────────────────────────────────────── */}
@@ -187,6 +198,20 @@ export default function SheetsView({ leads, selectedId, isTeamMode, onDialLead, 
                 key={lead.id}
                 className={`${styles.row} ${isSelected ? styles.rowSelected : ''}`}
               >
+                <input
+                  type="checkbox"
+                  className={styles.check}
+                  checked={checked.has(lead.id)}
+                  aria-label={`Select ${lead.name || lead.address || 'lead'}`}
+                  onChange={() => {
+                    setChecked((prev) => {
+                      const next = new Set(prev);
+                      if (next.has(lead.id)) next.delete(lead.id);
+                      else next.add(lead.id);
+                      return next;
+                    });
+                  }}
+                />
                 {/* Left: status + name + address */}
                 <div
                   className={styles.rowMain}
@@ -249,6 +274,14 @@ export default function SheetsView({ leads, selectedId, isTeamMode, onDialLead, 
 
                 {/* Right: action buttons */}
                 <div className={styles.rowActions}>
+                  <SkipTraceControls
+                    leads={[lead]}
+                    onUpdateLead={onUpdateLead}
+                    getIdToken={getIdToken}
+                    label="Skip trace"
+                    compact
+                    hideStatus
+                  />
                   {phones > 0 && (
                     <button
                       className={styles.dialBtn}
