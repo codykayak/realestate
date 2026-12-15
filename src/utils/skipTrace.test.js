@@ -11,9 +11,16 @@ import {
   fetchSkipTraceStatus,
 } from './skipTrace.js';
 
-test('cost estimate matches instant and enhanced prices, misses free', () => {
-  assert.deepEqual(estimateCost(3, 'instant'), { count: 3, perHitUsd: 0.1, maxUsd: 0.3, missesFree: true });
-  assert.equal(estimateCost(2, 'enhanced').maxUsd, 0.6);
+test('cost estimate is 2 cents for a named lead and 4 cents for address only', () => {
+  const named = { name: 'Jane Doe', address: '1 Main St', city: 'Eugene', state: 'OR' };
+  const addressOnly = { address: '2 Main St', city: 'Eugene', state: 'OR' };
+  const cost = estimateCost([named, named, addressOnly]);
+  assert.equal(cost.normal, 2);
+  assert.equal(cost.advanced, 1);
+  assert.equal(cost.normalUsd, 0.02);
+  assert.equal(cost.advancedUsd, 0.04);
+  assert.equal(cost.maxUsd, 0.08);
+  assert.equal(cost.missesFree, true);
 });
 
 test('stable id and blocked phones stay off the SMS number list', () => {
@@ -59,8 +66,6 @@ test('client calls aibhive only and refuses tracerfy hosts', async () => {
   const posted = await postSkipTrace({
     ids: ['map-1'],
     seeds: { 'map-1': { address: '1 Main', city: 'Eugene', state: 'OR' } },
-    mode: 'instant',
-    findOwner: true,
     force: false,
     getIdToken: async () => 'token',
     fetchImpl: async (url, init) => {
@@ -70,5 +75,6 @@ test('client calls aibhive only and refuses tracerfy hosts', async () => {
   });
   assert.equal(posted.ok, true);
   assert.equal(called.url, 'https://aibhive.com/api/lead-agent/businesses/macrorei/leads/map-1/skip-trace');
-  assert.equal(JSON.parse(called.init.body).findOwner, true);
+  assert.equal(JSON.parse(called.init.body).lead.address, '1 Main');
+  assert.equal(JSON.parse(called.init.body).mode, undefined);
 });

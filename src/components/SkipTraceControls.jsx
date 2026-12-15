@@ -5,6 +5,7 @@ import {
   fetchSkipTraceStatus,
   formatUsd,
   leadAgentIdFor,
+  pollSkipTraceQueue,
   postSkipTrace,
   seedFor,
 } from '../utils/skipTrace';
@@ -15,8 +16,6 @@ export default function SkipTraceControls({ leads = [], onUpdateLead, getIdToken
   const [status, setStatus] = useState(null);
   const [statusError, setStatusError] = useState('');
   const [open, setOpen] = useState(false);
-  const [mode, setMode] = useState('instant');
-  const [findOwner, setFindOwner] = useState(true);
   const [force, setForce] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
@@ -37,7 +36,7 @@ export default function SkipTraceControls({ leads = [], onUpdateLead, getIdToken
   const reason = statusError
     || status?.reason
     || (!status ? 'Checking skip tracing…' : '');
-  const cost = estimateCost(list.length, mode);
+  const cost = estimateCost(list);
   const anyTraced = list.some((lead) => lead.skipTrace?.tracedAt);
   const single = list.length === 1 ? list[0] : null;
   const shownPhones = single?.skipTrace?.phones || [];
@@ -60,25 +59,42 @@ export default function SkipTraceControls({ leads = [], onUpdateLead, getIdToken
       }
       const seeds = {};
       for (const row of prepared) seeds[row.id] = seedFor(row.lead);
-      const body = await postSkipTrace({
+      let body = await postSkipTrace({
         ids: prepared.map((row) => row.id),
         seeds,
-        mode,
-        findOwner,
         force,
         getIdToken,
       });
+      const deadline = Date.now() + 180000;
+      const queues = (body.queues || []).map((queue) => ({ ...queue }));
+      while (body.pending && Date.now() < deadline) {
+        await new Promise((resolve) => setTimeout(resolve, 3000));
+        const finished = (body.results || []).filter((result) => !result.pending);
+        const arrived = [];
+        let still = false;
+        for (const queue of queues) {
+          if (!queue.pending) continue;
+          const next = await pollSkipTraceQueue(queue.id, getIdToken);
+          if (next.pending) still = true;
+          else {
+            queue.pending = false;
+            arrived.push(...(next.results || []));
+          }
+        }
+        body = { ...body, pending: still, queues, results: [...finished, ...arrived] };
+      }
       const results = body.results || (body.result ? [body.result] : []);
       let applied = 0;
       const problems = [];
       for (const result of results) {
         const row = prepared.find((item) => item.id === result.id);
-        if (!row) continue;
+        if (!row || result.pending) continue;
         if (result.ok) {
-          onUpdateLead(row.lead.id, applyTraceResult({ ...row.lead, leadAgentId: row.id }, { ...result, mode }));
+          onUpdateLead(row.lead.id, applyTraceResult({ ...row.lead, leadAgentId: row.id }, result));
           applied += 1;
         } else if (result.error) problems.push(result.error);
       }
+      if (body.pending) problems.push('Skip trace is still running. Leave this lead and try again in a minute.');
       if (missing.length) problems.push(`${missing.length} lead${missing.length === 1 ? '' : 's'} need a street, city, and state.`);
       if (body.error && !applied) problems.unshift(body.error);
       if (problems.length && !applied) setError(problems[0]);
@@ -142,22 +158,14 @@ export default function SkipTraceControls({ leads = [], onUpdateLead, getIdToken
           <div className={styles.dialog} role="dialog" aria-modal="true" aria-labelledby="skip-trace-title" onClick={(e) => e.stopPropagation()}>
             <h2 id="skip-trace-title">Skip trace {list.length} lead{list.length === 1 ? '' : 's'}?</h2>
             <p>
-              Estimated cost if every lookup hits: <strong>{formatUsd(cost.maxUsd)}</strong>
-              {' '}({formatUsd(cost.perHitUsd)} per hit). Misses are free.
+              Estimated cost if every lookup hits: <strong>{formatUsd(cost.maxUsd)}</strong>. Misses are free.
             </p>
-            <p className={styles.fine}>Instant is about $0.10 per hit. Enhanced is about $0.30 per hit and includes relatives, which helps on deceased-owner and estate leads.</p>
-            <label className={styles.choice}>
-              <input type="radio" name="skip-mode" checked={mode === 'instant'} onChange={() => setMode('instant')} />
-              Instant (~$0.10/hit)
-            </label>
-            <label className={styles.choice}>
-              <input type="radio" name="skip-mode" checked={mode === 'enhanced'} onChange={() => setMode('enhanced')} />
-              Enhanced (~$0.30/hit, relatives)
-            </label>
-            <label className={styles.choice}>
-              <input type="checkbox" checked={findOwner} onChange={(e) => setFindOwner(e.target.checked)} />
-              Find the property owner
-            </label>
+            <p className={styles.fine}>
+              A lead with an owner name uses Normal skip trace at {formatUsd(cost.normalUsd)} per hit
+              {cost.normal ? ` (${cost.normal} selected)` : ''}.
+              A lead with only an address uses Advanced skip trace at {formatUsd(cost.advancedUsd)} per hit
+              {cost.advanced ? ` (${cost.advanced} selected)` : ''}.
+            </p>
             {anyTraced && (
               <label className={styles.choice}>
                 <input type="checkbox" checked={force} onChange={(e) => setForce(e.target.checked)} />

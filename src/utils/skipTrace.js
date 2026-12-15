@@ -1,8 +1,8 @@
 /** Pure helpers for MacroREI skip trace. No network. */
 
 const API_BASE = import.meta.env?.VITE_AIBHIVE_API || 'https://aibhive.com';
-export const INSTANT_USD = 0.1;
-export const ENHANCED_USD = 0.3;
+export const NORMAL_USD = 0.02;
+export const ADVANCED_USD = 0.04;
 
 export function apiBase() {
   return String(API_BASE).replace(/\/$/, '');
@@ -38,13 +38,42 @@ export function leadAgentIdFor(lead) {
   return `map-${(h >>> 0).toString(16)}`;
 }
 
-export function estimateCost(count, mode) {
-  const n = Math.max(0, Number(count) || 0);
-  const perHitUsd = mode === 'enhanced' ? ENHANCED_USD : INSTANT_USD;
+function hasOwnerName(lead) {
+  const explicit = `${lead?.firstName || ''} ${lead?.lastName || ''}`.trim();
+  const name = explicit || String(lead?.name || '');
+  if (name.includes(',')) {
+    const [last, first] = name.split(',');
+    return Boolean(String(first || '').trim() && String(last || '').trim());
+  }
+  return name.trim().split(/\s+/).filter(Boolean).length >= 2;
+}
+
+function hasTraceAddress(lead) {
+  return Boolean(String(lead?.address || '').trim() && String(lead?.city || '').trim() && String(lead?.state || '').trim());
+}
+
+/** Named leads are $0.02. Address-only leads are $0.04. Leads with no address are not billed. */
+export function estimateCost(leads) {
+  const list = Array.isArray(leads) ? leads : [];
+  let normal = 0;
+  let advanced = 0;
+  let missingAddress = 0;
+  for (const lead of list) {
+    if (!hasTraceAddress(lead)) {
+      missingAddress += 1;
+      continue;
+    }
+    if (hasOwnerName(lead)) normal += 1;
+    else advanced += 1;
+  }
   return {
-    count: n,
-    perHitUsd,
-    maxUsd: Math.round(n * perHitUsd * 100) / 100,
+    count: list.length,
+    normal,
+    advanced,
+    missingAddress,
+    normalUsd: NORMAL_USD,
+    advancedUsd: ADVANCED_USD,
+    maxUsd: Math.round((normal * NORMAL_USD + advanced * ADVANCED_USD) * 100) / 100,
     missesFree: true,
   };
 }
@@ -152,11 +181,23 @@ async function requestStatus(getIdToken, fetchImpl) {
   return json;
 }
 
+export async function pollSkipTraceQueue(queueId, getIdToken, fetchImpl = globalThis.fetch) {
+  const token = await getIdToken();
+  const url = `${apiBase()}/api/lead-agent/businesses/macrorei/skip-trace/queues/${encodeURIComponent(queueId)}`;
+  assertSkipTraceUrl(url);
+  const res = await fetchImpl(url, { headers: { Authorization: `Bearer ${token}` } });
+  const json = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    const err = new Error(json.error || 'Skip trace is still running');
+    err.status = res.status;
+    throw err;
+  }
+  return json;
+}
+
 export async function postSkipTrace({
   ids,
   seeds,
-  mode,
-  findOwner,
   force,
   getIdToken,
   fetchImpl = globalThis.fetch,
@@ -168,8 +209,8 @@ export async function postSkipTrace({
     : `${apiBase()}/api/lead-agent/businesses/macrorei/leads/skip-trace`;
   assertSkipTraceUrl(url);
   const body = list.length === 1
-    ? { mode, findOwner, force, lead: seeds[list[0]] }
-    : { leadIds: list, leads: seeds, mode, findOwner, force };
+    ? { force, lead: seeds[list[0]] }
+    : { leadIds: list, leads: seeds, force };
   const res = await fetchImpl(url, {
     method: 'POST',
     headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
