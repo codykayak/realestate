@@ -1,17 +1,19 @@
 # Macro Real Estate Investing (MacroREI)
 # https://www.macrorei.com
-# Oregon cash home buyer — Eugene, Springfield, Lane County, and statewide as-is purchases.
+# Cash home buyer — Oregon, South Carolina (Columbia and Spartanburg County), and North Carolina (Greensboro, Winston-Salem, Fayetteville, Rocky Mount, Goldsboro).
 
 ## Brand
 - Name: Macro Real Estate Investing
 - Short name: MacroREI
 - Phone: (541) 321-2630
 - Email: cody@macrorei.com
-- Service: We buy houses for cash in Oregon (inherited, probate, as-is, landlord exits)
+- Service: We buy houses for cash in Oregon, Columbia, and Spartanburg County, South Carolina (inherited, probate, as-is, landlord exits)
 
 ## Public pages (index these)
 - https://www.macrorei.com/ — Home, cash offer form, FAQ
 - https://www.macrorei.com/cash-offer-calculator
+- https://www.macrorei.com/cash-buyers — Cash buyer signup for off-market deal flow in Columbia SC, Spartanburg SC, and Eugene / Lane County OR
+- https://www.macrorei.com/investors — Redirects to /cash-buyers
 - https://www.macrorei.com/selling-vs-cash-offer
 - https://www.macrorei.com/probate-inherited-house-guide
 - https://www.macrorei.com/testimonials
@@ -38,6 +40,30 @@
 - https://www.macrorei.com/we-buy-houses/newport-or
 - https://www.macrorei.com/we-buy-houses/cottage-grove-or
 - https://www.macrorei.com/we-buy-houses/junction-city-or
+
+## South Carolina market
+- https://www.macrorei.com/south-carolina — Columbia, Richland County, and Lexington County market overview
+- https://www.macrorei.com/we-buy-houses/columbia-sc
+- https://www.macrorei.com/we-buy-houses/west-columbia-sc
+- https://www.macrorei.com/we-buy-houses/lexington-sc
+- https://www.macrorei.com/we-buy-houses/cayce-sc
+- https://www.macrorei.com/we-buy-houses/irmo-sc
+- https://www.macrorei.com/we-buy-houses/blythewood-sc
+- https://www.macrorei.com/south-carolina/spartanburg — Spartanburg County market overview
+- https://www.macrorei.com/we-buy-houses/spartanburg-sc
+- https://www.macrorei.com/we-buy-houses/greer-sc
+- https://www.macrorei.com/we-buy-houses/boiling-springs-sc
+- https://www.macrorei.com/we-buy-houses/duncan-sc
+- https://www.macrorei.com/we-buy-houses/lyman-sc
+- https://www.macrorei.com/we-buy-houses/inman-sc
+
+## North Carolina market
+- https://www.macrorei.com/north-carolina — Greensboro, Winston-Salem, Fayetteville, Rocky Mount, and Goldsboro
+- https://www.macrorei.com/we-buy-houses/greensboro-nc
+- https://www.macrorei.com/we-buy-houses/winston-salem-nc
+- https://www.macrorei.com/we-buy-houses/fayetteville-nc
+- https://www.macrorei.com/we-buy-houses/rocky-mount-nc
+- https://www.macrorei.com/we-buy-houses/goldsboro-nc
 
 ## ManyDoors AI — Property Management Software
 - Product: ManyDoors AI (manydoorsai.com) — AI property management for multifamily operators

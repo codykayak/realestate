@@ -122,8 +122,8 @@
   /* New logo has a dark background — blend it with the nav */
   border-radius: 8px;
 }
-.navLinks  { display:flex; align-items:center; gap:28px; }
-.navLink   { font-size:14px; font-weight:500; color:var(--nw-muted); text-decoration:none; transition:color .15s; background:none; border:none; cursor:pointer; padding:0; font-family:inherit; }
+.navLinks  { display:flex; align-items:center; gap:16px; flex-wrap:nowrap; min-width:0; }
+.navLink   { font-size:14px; font-weight:500; color:var(--nw-muted); text-decoration:none; transition:color .15s; background:none; border:none; cursor:pointer; padding:0; font-family:inherit; white-space:nowrap; }
 .navLink:hover { color:var(--nw-teal); }
 
 /* ── Cities dropdown ─────────────────────────────────────────────────────── */
@@ -876,6 +876,21 @@
 .footerBottom p { font-size:12px; color:var(--nw-dim); }
 
 /* ── RESPONSIVE ──────────────────────────────────────────────────────────── */
+@media (max-width:1600px) {
+  .navLinkSecondary { display:none; }
+}
+
+@media (max-width:1400px) {
+  .navLinks { gap:12px; }
+  .logoImg { max-width: 168px; }
+}
+
+@media (max-width:1320px) {
+  .nav { padding: 0 16px; gap: 10px; }
+  .navLinks { gap: 10px; }
+  .navActions { gap: 8px; }
+}
+
 @media (max-width:1024px) {
   .stepsGrid, .trustGrid, .faqLayout, .investorCards, .areasCardGrid { grid-template-columns:1fr; }
   .trustImage    { height:360px; }

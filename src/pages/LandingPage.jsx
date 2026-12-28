@@ -5,6 +5,9 @@ import { BRAND_NAME, CONTACT_EMAIL } from '../constants/brand';
 import { sendFormToContact } from '../utils/sendToContact';
 import { IMG as TEMPLATE_IMG } from '../constants/images';
 import { cities } from '../data/cities';
+import { scCities } from '../data/southCarolina';
+import { spartanburgCities } from '../data/spartanburg';
+import { ncCities } from '../data/northCarolina';
 import { SELLER_SITUATIONS } from '../data/sellerSituations';
 import OfferLink from '../components/OfferLink';
 import { useScrollReveal } from '../hooks/useScrollReveal';
@@ -26,6 +29,8 @@ const FAQS = [
   { q: 'Who pays for repairs or back taxes?',           a: 'We buy the house as-is. We can often cover or work around back taxes as part of the offer.' },
   { q: 'How long does the whole process take?',         a: 'It depends on the probate status, but many of our inherited property deals close in 14–45 days.' },
 ];
+
+const ALL_CITIES = [...cities, ...scCities, ...spartanburgCities, ...ncCities];
 
 const AREAS = [
   { county: 'Lane County',       cities: 'Eugene · Springfield · Florence · Cottage Grove · Junction City', icon: '🌲' },
@@ -138,7 +143,7 @@ export default function LandingPage() {
             {citiesOpen && (
               <div className={styles.navDropMenu}>
                 <div className={styles.navDropGrid}>
-                  {cities.map(c => (
+                  {ALL_CITIES.map(c => (
                     <Link
                       key={c.slug}
                       to={`/we-buy-houses/${c.slug}`}
@@ -146,7 +151,7 @@ export default function LandingPage() {
                       onClick={() => setCitiesOpen(false)}
                     >
                       <span className={styles.navDropCity}>{c.name}</span>
-                      <span className={styles.navDropCounty}>{c.county}</span>
+                      <span className={styles.navDropCounty}>{c.county}{c.stateAbbr === 'SC' ? ', SC' : ''}</span>
                     </Link>
                   ))}
                 </div>
@@ -160,8 +165,11 @@ export default function LandingPage() {
           </div>
 
           <a href="#faq"       className={styles.navLink}>FAQ</a>
-          <a href="#investors" className={styles.navLink}>Investors</a>
-          <a href="#alerts"    className={styles.navLink}>Get Alerts</a>
+          <Link to="/south-carolina" className={styles.navLink}>South Carolina</Link>
+          <Link to="/north-carolina" className={styles.navLink}>North Carolina</Link>
+          <Link to="/cash-buyers" className={styles.navLink}>Cash Buyers</Link>
+          <a href="#investors" className={`${styles.navLink} ${styles.navLinkSecondary}`}>Investors</a>
+          <a href="#alerts"    className={`${styles.navLink} ${styles.navLinkSecondary}`}>Get Alerts</a>
         </div>
         <div className={styles.navActions}>
           <a href="tel:+15413212630" className={styles.callBtnNav}>
@@ -184,18 +192,21 @@ export default function LandingPage() {
           {[['#how-it-works','How It Works'],['#faq','FAQ'],['#investors','Investors'],['#alerts','Get Alerts']].map(([href, label]) => (
             <a key={href} href={href} onClick={() => setMenuOpen(false)}>{label}</a>
           ))}
+          <Link to="/south-carolina" onClick={() => setMenuOpen(false)}>South Carolina</Link>
+          <Link to="/north-carolina" onClick={() => setMenuOpen(false)}>North Carolina</Link>
+          <Link to="/cash-buyers" onClick={() => setMenuOpen(false)}>Cash Buyers</Link>
           {/* Cities submenu in mobile */}
           <div className={styles.mobileCitiesSection}>
             <p className={styles.mobileCitiesLabel}>Cities We Buy In</p>
             <div className={styles.mobileCitiesGrid}>
-              {cities.map(c => (
+              {ALL_CITIES.map(c => (
                 <Link
                   key={c.slug}
                   to={`/we-buy-houses/${c.slug}`}
                   className={styles.mobileCityLink}
                   onClick={() => setMenuOpen(false)}
                 >
-                  {c.name}
+                  {c.name}{c.stateAbbr === 'SC' ? ', SC' : ''}
                 </Link>
               ))}
             </div>
@@ -333,7 +344,7 @@ export default function LandingPage() {
             We Buy Across Western Oregon
           </h2>
           <p className={`${styles.sectionSub} ${styles.lightMuted}`} data-reveal="up" data-delay="140">
-            From the Willamette Valley to the Oregon Coast and Central Oregon.
+            From the Willamette Valley to the Oregon Coast and Central Oregon. Now also buying in Columbia, South Carolina.
           </p>
 
           <div className={styles.areasCardGrid}>
@@ -346,6 +357,27 @@ export default function LandingPage() {
                 </div>
               </div>
             ))}
+            <Link to="/south-carolina" className={styles.areaCard} data-reveal="up" data-delay={AREAS.length * 80} style={{ textDecoration: 'none', color: 'inherit' }}>
+              <div className={styles.areaPin}>🌴</div>
+              <div>
+                <strong className={styles.areaCounty}>Columbia, South Carolina</strong>
+                <p className={styles.areaCities}>Richland County · Lexington County · 29203 · 29204 · 29210 · 29223</p>
+              </div>
+            </Link>
+            <Link to="/south-carolina/spartanburg" className={styles.areaCard} data-reveal="up" data-delay={(AREAS.length + 1) * 80} style={{ textDecoration: 'none', color: 'inherit' }}>
+              <div className={styles.areaPin}>🏭</div>
+              <div>
+                <strong className={styles.areaCounty}>Spartanburg County, South Carolina</strong>
+                <p className={styles.areaCities}>Spartanburg · Greer · Boiling Springs · Duncan · Lyman · Inman</p>
+              </div>
+            </Link>
+            <Link to="/north-carolina" className={styles.areaCard} data-reveal="up" data-delay={(AREAS.length + 2) * 80} style={{ textDecoration: 'none', color: 'inherit' }}>
+              <div className={styles.areaPin}>🏛️</div>
+              <div>
+                <strong className={styles.areaCounty}>North Carolina</strong>
+                <p className={styles.areaCities}>Greensboro · Winston-Salem · Fayetteville · Rocky Mount · Goldsboro</p>
+              </div>
+            </Link>
           </div>
           {/* City page links — in collapsible accordion */}
           <div className={styles.citiesAccordion} data-reveal="up" data-delay="300">
@@ -354,7 +386,7 @@ export default function LandingPage() {
               onClick={() => setCitiesOpen(v => !v)}
             >
               <span>
-                📍 View all {cities.length} cities we buy in
+                📍 View all {ALL_CITIES.length} cities we buy in
               </span>
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
                 style={{ transform: citiesOpen ? 'rotate(180deg)' : 'none', transition: 'transform 0.2s', flexShrink: 0 }}>
@@ -363,7 +395,7 @@ export default function LandingPage() {
             </button>
             {citiesOpen && (
               <div className={styles.citiesAccordionGrid}>
-                {cities.map((c) => (
+                {ALL_CITIES.map((c) => (
                   <Link
                     key={c.slug}
                     to={`/we-buy-houses/${c.slug}`}
@@ -371,7 +403,7 @@ export default function LandingPage() {
                     onClick={() => window.scrollTo(0, 0)}
                   >
                     <strong>{c.name}</strong>
-                    <span>{c.county}</span>
+                    <span>{c.county}{c.stateAbbr === 'SC' ? ', SC' : ''}</span>
                   </Link>
                 ))}
               </div>
@@ -624,7 +656,7 @@ export default function LandingPage() {
           <div className={styles.footerGrid}>
             <div className={styles.footerBrand}>
               <img src={IMG.logo} alt={BRAND_NAME} className={styles.footerLogo} />
-              <p className={styles.footerTagline}>Oregon's trusted cash home buyer. Fast, fair, and transparent.</p>
+              <p className={styles.footerTagline}>Cash home buyer in Oregon, South Carolina, and North Carolina. Fast, fair, and transparent.</p>
             </div>
             <div className={styles.footerCol}>
               <h4>Sellers</h4>
@@ -636,6 +668,12 @@ export default function LandingPage() {
               <Link to="/testimonials">Reviews</Link>
               <OfferLink>Get a Cash Offer</OfferLink>
               <a href="#areas">Areas We Buy</a>
+              <Link to="/south-carolina">South Carolina Market</Link>
+              <Link to="/we-buy-houses/columbia-sc">We Buy Houses in Columbia, SC</Link>
+              <Link to="/south-carolina/spartanburg">Spartanburg County Market</Link>
+              <Link to="/we-buy-houses/spartanburg-sc">We Buy Houses in Spartanburg, SC</Link>
+              <Link to="/north-carolina">North Carolina Market</Link>
+              <Link to="/we-buy-houses/greensboro-nc">We Buy Houses in Greensboro, NC</Link>
               {SELLER_SITUATIONS.slice(0, 4).map((s) => (
                 <Link key={s.slug} to={`/sell/${s.slug}`}>{s.headline.split('—')[0].trim()}</Link>
               ))}
@@ -648,6 +686,7 @@ export default function LandingPage() {
             </div>
             <div className={styles.footerCol}>
               <h4>Investors</h4>
+              <Link to="/cash-buyers">Cash Buyer Deal Flow</Link>
               <a href="#investor-signup">Join the Network</a>
               <a href="/app">Map CMS</a>
               <a href="#alerts">Deal Alerts</a>
