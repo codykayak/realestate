@@ -9,6 +9,7 @@ import MarketingLayout from './layout/MarketingLayout';
 import CashOfferCalculator from './pages/CashOfferCalculator';
 import CityWeBuyHouses from './pages/CityWeBuyHouses';
 import SouthCarolinaMarket from './pages/SouthCarolinaMarket';
+import SpartanburgMarket from './pages/SpartanburgMarket';
 import SellingVsCash from './pages/SellingVsCash';
 import ProbateGuide from './pages/ProbateGuide';
 import Testimonials from './pages/Testimonials';
@@ -60,6 +61,7 @@ createRoot(document.getElementById('root')).render(
         <Route element={<MarketingLayout />}>
           <Route path="cash-offer-calculator" element={<CashOfferCalculator />} />
           <Route path="south-carolina" element={<SouthCarolinaMarket />} />
+          <Route path="south-carolina/spartanburg" element={<SpartanburgMarket />} />
           <Route path="we-buy-houses/:citySlug" element={<CityWeBuyHouses />} />
           <Route path="we-buy-houses-columbia-sc" element={<Navigate to="/we-buy-houses/columbia-sc" replace />} />
           <Route path="sell/:situationSlug" element={<SellerSituationPage />} />

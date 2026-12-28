@@ -6,20 +6,23 @@ import { CITY_IMAGES, IMG, PHONE_TEL, PHONE_DISPLAY, SITE_URL } from '../constan
 import OfferLink from '../components/OfferLink';
 import { getCityBySlug } from '../data/cities';
 import { getScCityBySlug } from '../data/southCarolina';
+import { getSpartanburgCityBySlug } from '../data/spartanburg';
 import styles from './LandingPage.module.css';
 import extra from './marketing-pages.module.css';
 
 export default function CityWeBuyHouses() {
   const { citySlug } = useParams();
-  const city = getCityBySlug(citySlug) || getScCityBySlug(citySlug);
+  const city = getCityBySlug(citySlug) || getScCityBySlug(citySlug) || getSpartanburgCityBySlug(citySlug);
   if (!city) return <Navigate to="/" replace />;
 
   const stateName = city.state || 'Oregon';
   const stateAbbr = city.stateAbbr || 'OR';
   const isSouthCarolina = stateAbbr === 'SC';
   const heroImg = CITY_IMAGES[city.name] || (isSouthCarolina ? IMG.hero : IMG.cityMap);
-  const marketHub = isSouthCarolina ? '/south-carolina' : '/';
-  const marketHubLabel = isSouthCarolina ? 'South Carolina' : 'Oregon';
+  const marketHub = city.marketPath || (isSouthCarolina ? '/south-carolina' : '/');
+  const marketHubLabel = city.marketPath === '/south-carolina/spartanburg'
+    ? 'Spartanburg County'
+    : (isSouthCarolina ? 'South Carolina' : 'Oregon');
 
   return (
     <>
@@ -44,8 +47,24 @@ export default function CityWeBuyHouses() {
         <div className={`${styles.container} ${extra.pageHeroContent}`}>
           <p className={extra.breadcrumb}>
             <Link to="/">Home</Link>
-            {' / '}
-            <Link to={marketHub}>{marketHubLabel}</Link>
+            {isSouthCarolina && (
+              <>
+                {' / '}
+                <Link to="/south-carolina">South Carolina</Link>
+              </>
+            )}
+            {marketHub !== '/' && marketHub !== '/south-carolina' && (
+              <>
+                {' / '}
+                <Link to={marketHub}>{marketHubLabel}</Link>
+              </>
+            )}
+            {!isSouthCarolina && (
+              <>
+                {' / '}
+                <Link to={marketHub}>{marketHubLabel}</Link>
+              </>
+            )}
             {' / '}
             {city.name}
           </p>
@@ -70,8 +89,8 @@ export default function CityWeBuyHouses() {
         {isSouthCarolina && (
           <p>
             South Carolina closings are supervised by a licensed SC real estate attorney.
-            See the <Link to="/south-carolina">Columbia market overview</Link> for Act 204 wholesaling rules,
-            Richland and Lexington stats, and the cash buyer list.
+            See the <Link to={marketHub}>{marketHubLabel} market overview</Link> for Act 204 wholesaling rules,
+            local stats, and the buyer list.
           </p>
         )}
         <OfferLink className={styles.offerBtnMid}>Get My Cash Offer in {city.name} →</OfferLink>

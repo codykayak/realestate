@@ -6,6 +6,7 @@ import { sendFormToContact } from '../utils/sendToContact';
 import { IMG as TEMPLATE_IMG } from '../constants/images';
 import { cities } from '../data/cities';
 import { scCities } from '../data/southCarolina';
+import { spartanburgCities } from '../data/spartanburg';
 import { SELLER_SITUATIONS } from '../data/sellerSituations';
 import OfferLink from '../components/OfferLink';
 import { useScrollReveal } from '../hooks/useScrollReveal';
@@ -28,7 +29,7 @@ const FAQS = [
   { q: 'How long does the whole process take?',         a: 'It depends on the probate status, but many of our inherited property deals close in 14–45 days.' },
 ];
 
-const ALL_CITIES = [...cities, ...scCities];
+const ALL_CITIES = [...cities, ...scCities, ...spartanburgCities];
 
 const AREAS = [
   { county: 'Lane County',       cities: 'Eugene · Springfield · Florence · Cottage Grove · Junction City', icon: '🌲' },
@@ -358,6 +359,13 @@ export default function LandingPage() {
                 <p className={styles.areaCities}>Richland County · Lexington County · 29203 · 29204 · 29210 · 29223</p>
               </div>
             </Link>
+            <Link to="/south-carolina/spartanburg" className={styles.areaCard} data-reveal="up" data-delay={(AREAS.length + 1) * 80} style={{ textDecoration: 'none', color: 'inherit' }}>
+              <div className={styles.areaPin}>🏭</div>
+              <div>
+                <strong className={styles.areaCounty}>Spartanburg County, South Carolina</strong>
+                <p className={styles.areaCities}>Spartanburg · Greer · Boiling Springs · Duncan · Lyman · Inman</p>
+              </div>
+            </Link>
           </div>
           {/* City page links — in collapsible accordion */}
           <div className={styles.citiesAccordion} data-reveal="up" data-delay="300">
@@ -650,6 +658,8 @@ export default function LandingPage() {
               <a href="#areas">Areas We Buy</a>
               <Link to="/south-carolina">South Carolina Market</Link>
               <Link to="/we-buy-houses/columbia-sc">We Buy Houses in Columbia, SC</Link>
+              <Link to="/south-carolina/spartanburg">Spartanburg County Market</Link>
+              <Link to="/we-buy-houses/spartanburg-sc">We Buy Houses in Spartanburg, SC</Link>
               {SELLER_SITUATIONS.slice(0, 4).map((s) => (
                 <Link key={s.slug} to={`/sell/${s.slug}`}>{s.headline.split('—')[0].trim()}</Link>
               ))}

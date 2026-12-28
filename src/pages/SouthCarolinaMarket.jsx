@@ -311,6 +311,24 @@ export default function SouthCarolinaMarket() {
           </div>
         </div>
 
+        <div className={extra.card}>
+          <span className={styles.sectionLabel}>Upstate market</span>
+          <h2 style={{ marginTop: 8 }}>Spartanburg County</h2>
+          <p>
+            We also buy in Spartanburg County — Spartanburg, Greer, Boiling Springs, Duncan, Lyman, and Inman.
+            The Spartanburg hub covers county and city values, the 0.26% South Carolina foreclosure rate,
+            flip activity, BMW and Inland Port Greer demand, and the same Act 204 rules.
+          </p>
+          <div className={extra.ctaRow}>
+            <Link to="/south-carolina/spartanburg" className={styles.offerBtnMid}>
+              Spartanburg County market →
+            </Link>
+            <Link to="/we-buy-houses/spartanburg-sc" className={styles.callBtnMid}>
+              Spartanburg seller page →
+            </Link>
+          </div>
+        </div>
+
         <h2>Cities we buy in around Columbia</h2>
         <div className={extra.cityLinkGrid}>
           {scCities.map((city) => (

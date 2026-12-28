@@ -15,7 +15,9 @@ export default function AttributionCapture() {
     if (cityMatch) {
       setAttributionContext({ citySlug: cityMatch[1] });
     }
-    if (pathname === '/south-carolina' || pathname.startsWith('/south-carolina/')) {
+    if (pathname === '/south-carolina/spartanburg' || pathname.startsWith('/south-carolina/spartanburg/')) {
+      setAttributionContext({ citySlug: 'spartanburg-sc', market: 'spartanburg' });
+    } else if (pathname === '/south-carolina' || pathname.startsWith('/south-carolina/')) {
       setAttributionContext({ citySlug: 'columbia-sc', market: 'south-carolina' });
     }
     const situationMatch = pathname.match(/^\/sell\/([^/]+)/);

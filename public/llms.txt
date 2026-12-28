@@ -1,13 +1,13 @@
 # Macro Real Estate Investing (MacroREI)
 # https://www.macrorei.com
-# Cash home buyer — Oregon (Eugene, Springfield, Lane County) and Columbia, South Carolina (Richland & Lexington counties).
+# Cash home buyer — Oregon (Eugene, Springfield, Lane County), Columbia, South Carolina (Richland & Lexington counties), and Spartanburg County, South Carolina.
 
 ## Brand
 - Name: Macro Real Estate Investing
 - Short name: MacroREI
 - Phone: (541) 321-2630
 - Email: cody@macrorei.com
-- Service: We buy houses for cash in Oregon and Columbia, South Carolina (inherited, probate, as-is, landlord exits)
+- Service: We buy houses for cash in Oregon, Columbia, and Spartanburg County, South Carolina (inherited, probate, as-is, landlord exits)
 
 ## Public pages (index these)
 - https://www.macrorei.com/ — Home, cash offer form, FAQ
@@ -47,6 +47,13 @@
 - https://www.macrorei.com/we-buy-houses/cayce-sc
 - https://www.macrorei.com/we-buy-houses/irmo-sc
 - https://www.macrorei.com/we-buy-houses/blythewood-sc
+- https://www.macrorei.com/south-carolina/spartanburg — Spartanburg County market overview
+- https://www.macrorei.com/we-buy-houses/spartanburg-sc
+- https://www.macrorei.com/we-buy-houses/greer-sc
+- https://www.macrorei.com/we-buy-houses/boiling-springs-sc
+- https://www.macrorei.com/we-buy-houses/duncan-sc
+- https://www.macrorei.com/we-buy-houses/lyman-sc
+- https://www.macrorei.com/we-buy-houses/inman-sc
 
 ## ManyDoors AI — Property Management Software
 - Product: ManyDoors AI (manydoorsai.com) — AI property management for multifamily operators

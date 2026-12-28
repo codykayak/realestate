@@ -69,7 +69,7 @@ export default function MarketingLayout() {
           <div className={styles.footerGrid}>
             <div className={styles.footerBrand}>
               <img src={IMG.logo} alt={BRAND_NAME} className={styles.footerLogo} />
-              <p className={styles.footerTagline}>Cash home buyer in Oregon and Columbia, South Carolina.</p>
+              <p className={styles.footerTagline}>Cash home buyer in Oregon, Columbia, and Spartanburg County, South Carolina.</p>
             </div>
             <div className={styles.footerCol}>
               <h4>Sellers</h4>
@@ -90,6 +90,8 @@ export default function MarketingLayout() {
               <Link to="/we-buy-houses/florence-or" onClick={() => window.scrollTo(0, 0)}>Florence</Link>
               <Link to="/south-carolina" onClick={() => window.scrollTo(0, 0)}>Columbia, SC</Link>
               <Link to="/we-buy-houses/columbia-sc" onClick={() => window.scrollTo(0, 0)}>Columbia city page</Link>
+              <Link to="/south-carolina/spartanburg" onClick={() => window.scrollTo(0, 0)}>Spartanburg County</Link>
+              <Link to="/we-buy-houses/spartanburg-sc" onClick={() => window.scrollTo(0, 0)}>Spartanburg city page</Link>
             </div>
             <div className={styles.footerCol}>
               <h4>Contact</h4>
