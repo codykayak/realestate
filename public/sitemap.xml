@@ -94,6 +94,19 @@
   <url><loc>https://www.macrorei.com/we-buy-houses/cottage-grove-or</loc><lastmod>2026-06-03</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.macrorei.com/we-buy-houses/junction-city-or</loc><lastmod>2026-06-03</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
 
+  <url>
+    <loc>https://www.macrorei.com/south-carolina</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url><loc>https://www.macrorei.com/we-buy-houses/columbia-sc</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://www.macrorei.com/we-buy-houses/west-columbia-sc</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.macrorei.com/we-buy-houses/lexington-sc</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.macrorei.com/we-buy-houses/cayce-sc</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.macrorei.com/we-buy-houses/irmo-sc</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.macrorei.com/we-buy-houses/blythewood-sc</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+
   <!-- ManyDoors AI property management gateway -->
   <url><loc>https://www.macrorei.com/property-management</loc><lastmod>2026-06-06</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://www.macrorei.com/property-management/features/communications</loc><lastmod>2026-06-06</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>

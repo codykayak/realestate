@@ -15,6 +15,9 @@ export default function AttributionCapture() {
     if (cityMatch) {
       setAttributionContext({ citySlug: cityMatch[1] });
     }
+    if (pathname === '/south-carolina' || pathname.startsWith('/south-carolina/')) {
+      setAttributionContext({ citySlug: 'columbia-sc', market: 'south-carolina' });
+    }
     const situationMatch = pathname.match(/^\/sell\/([^/]+)/);
     if (situationMatch) {
       setAttributionContext({ situationSlug: situationMatch[1] });

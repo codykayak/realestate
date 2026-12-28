@@ -15,6 +15,10 @@ export function organizationJsonLd() {
       addressRegion: 'OR',
       addressCountry: 'US',
     },
-    areaServed: { '@type': 'State', name: 'Oregon' },
+    areaServed: [
+      { '@type': 'State', name: 'Oregon' },
+      { '@type': 'State', name: 'South Carolina' },
+      { '@type': 'City', name: 'Columbia, SC' },
+    ],
   };
 }

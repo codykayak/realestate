@@ -248,6 +248,109 @@
   margin-bottom: 8px;
 }
 
+.statGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+  margin: 20px 0 8px;
+}
+
+.statCard {
+  background: var(--nw-card);
+  border: 1px solid var(--nw-border);
+  border-radius: 16px;
+  padding: 18px 18px 16px;
+}
+
+.statLabel {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--nw-teal);
+  margin: 0 0 8px;
+}
+
+.statValue {
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--nw-text);
+  margin: 0 0 8px;
+}
+
+.statDetail {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--nw-muted);
+  margin: 0;
+}
+
+.cityLinkGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 12px;
+  margin: 16px 0 8px;
+}
+
+.cityLinkCard {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background: var(--nw-card);
+  border: 1px solid var(--nw-border);
+  border-radius: 14px;
+  padding: 16px;
+  text-decoration: none;
+  color: var(--nw-text);
+}
+
+.cityLinkCard span {
+  font-size: 13px;
+  color: var(--nw-muted);
+}
+
+.cityLinkCard:hover {
+  border-color: var(--nw-teal);
+}
+
+.prose code {
+  font-size: 0.9em;
+  color: var(--nw-cyan);
+}
+
+.cashBuyerAnchor {
+  scroll-margin-top: 88px;
+}
+
+.buyerTableWrap {
+  overflow-x: auto;
+  margin: 16px 0 8px;
+}
+
+.buyerTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.buyerTable th,
+.buyerTable td {
+  text-align: left;
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--nw-border);
+}
+
+.buyerTable th {
+  color: var(--nw-teal);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.buyerTable td {
+  color: var(--nw-text);
+}
+
 @media (max-width: 768px) {
   .grid2,
   .calcPromoGrid,
@@ -260,5 +363,10 @@
   .calcPageImg {
     max-width: 100%;
     margin: 0 auto;
+  }
+
+  .innerPage {
+    padding-left: 20px;
+    padding-right: 20px;
   }
 }
