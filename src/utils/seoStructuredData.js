@@ -18,6 +18,8 @@ export function organizationJsonLd() {
     areaServed: [
       { '@type': 'State', name: 'Oregon' },
       { '@type': 'State', name: 'South Carolina' },
+      { '@type': 'State', name: 'North Carolina' },
+      { '@type': 'City', name: 'Greensboro, NC' },
       { '@type': 'City', name: 'Columbia, SC' },
       { '@type': 'City', name: 'Spartanburg, SC' },
       { '@type': 'AdministrativeArea', name: 'Spartanburg County, South Carolina' },

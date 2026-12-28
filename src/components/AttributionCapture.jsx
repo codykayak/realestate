@@ -20,6 +20,9 @@ export default function AttributionCapture() {
     } else if (pathname === '/south-carolina' || pathname.startsWith('/south-carolina/')) {
       setAttributionContext({ citySlug: 'columbia-sc', market: 'south-carolina' });
     }
+    if (pathname === '/north-carolina' || pathname.startsWith('/north-carolina/')) {
+      setAttributionContext({ citySlug: 'greensboro-nc', market: 'north-carolina' });
+    }
     if (pathname === '/cash-buyers' || pathname === '/investors') {
       setAttributionContext({ market: 'cash-buyers' });
     }

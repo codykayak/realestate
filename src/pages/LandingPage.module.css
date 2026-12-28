@@ -876,10 +876,19 @@
 .footerBottom p { font-size:12px; color:var(--nw-dim); }
 
 /* ── RESPONSIVE ──────────────────────────────────────────────────────────── */
-@media (max-width:1400px) {
+@media (max-width:1600px) {
   .navLinkSecondary { display:none; }
+}
+
+@media (max-width:1400px) {
   .navLinks { gap:12px; }
   .logoImg { max-width: 168px; }
+}
+
+@media (max-width:1320px) {
+  .nav { padding: 0 16px; gap: 10px; }
+  .navLinks { gap: 10px; }
+  .navActions { gap: 8px; }
 }
 
 @media (max-width:1024px) {

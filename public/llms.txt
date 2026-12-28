@@ -1,6 +1,6 @@
 # Macro Real Estate Investing (MacroREI)
 # https://www.macrorei.com
-# Cash home buyer — Oregon (Eugene, Springfield, Lane County), Columbia, South Carolina (Richland & Lexington counties), and Spartanburg County, South Carolina.
+# Cash home buyer — Oregon, South Carolina (Columbia and Spartanburg County), and North Carolina (Greensboro, Winston-Salem, Fayetteville, Rocky Mount, Goldsboro).
 
 ## Brand
 - Name: Macro Real Estate Investing
@@ -56,6 +56,14 @@
 - https://www.macrorei.com/we-buy-houses/duncan-sc
 - https://www.macrorei.com/we-buy-houses/lyman-sc
 - https://www.macrorei.com/we-buy-houses/inman-sc
+
+## North Carolina market
+- https://www.macrorei.com/north-carolina — Greensboro, Winston-Salem, Fayetteville, Rocky Mount, and Goldsboro
+- https://www.macrorei.com/we-buy-houses/greensboro-nc
+- https://www.macrorei.com/we-buy-houses/winston-salem-nc
+- https://www.macrorei.com/we-buy-houses/fayetteville-nc
+- https://www.macrorei.com/we-buy-houses/rocky-mount-nc
+- https://www.macrorei.com/we-buy-houses/goldsboro-nc
 
 ## ManyDoors AI — Property Management Software
 - Product: ManyDoors AI (manydoorsai.com) — AI property management for multifamily operators

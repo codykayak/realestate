@@ -127,6 +127,18 @@
   <url><loc>https://www.macrorei.com/we-buy-houses/lyman-sc</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.macrorei.com/we-buy-houses/inman-sc</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
 
+  <url>
+    <loc>https://www.macrorei.com/north-carolina</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url><loc>https://www.macrorei.com/we-buy-houses/greensboro-nc</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://www.macrorei.com/we-buy-houses/winston-salem-nc</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://www.macrorei.com/we-buy-houses/fayetteville-nc</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://www.macrorei.com/we-buy-houses/rocky-mount-nc</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.macrorei.com/we-buy-houses/goldsboro-nc</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+
   <!-- ManyDoors AI property management gateway -->
   <url><loc>https://www.macrorei.com/property-management</loc><lastmod>2026-06-06</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://www.macrorei.com/property-management/features/communications</loc><lastmod>2026-06-06</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>

@@ -25,6 +25,7 @@ export default function MarketingLayout() {
           <a href={homeHash('#how-it-works')} className={styles.navLink}>How It Works</a>
           <a href={homeHash('#areas')} className={styles.navLink}>Areas</a>
           <Link to="/south-carolina" className={styles.navLink}>South Carolina</Link>
+          <Link to="/north-carolina" className={styles.navLink}>North Carolina</Link>
           <Link to="/cash-buyers" className={styles.navLink}>Cash Buyers</Link>
           <a href={homeHash('#faq')} className={styles.navLink}>FAQ</a>
           <Link to="/testimonials" className={`${styles.navLink} ${styles.navLinkSecondary}`}>Reviews</Link>
@@ -49,6 +50,7 @@ export default function MarketingLayout() {
           <a href={homeHash('#how-it-works')} onClick={() => setMenuOpen(false)}>How It Works</a>
           <a href={homeHash('#areas')} onClick={() => setMenuOpen(false)}>Areas We Buy</a>
           <Link to="/south-carolina" onClick={() => setMenuOpen(false)}>South Carolina</Link>
+          <Link to="/north-carolina" onClick={() => setMenuOpen(false)}>North Carolina</Link>
           <Link to="/cash-buyers" onClick={() => setMenuOpen(false)}>Cash Buyers</Link>
           <a href={homeHash('#faq')} onClick={() => setMenuOpen(false)}>FAQ</a>
           <Link to="/cash-offer-calculator" onClick={() => setMenuOpen(false)}>Cash Calculator</Link>
@@ -72,7 +74,7 @@ export default function MarketingLayout() {
           <div className={styles.footerGrid}>
             <div className={styles.footerBrand}>
               <img src={IMG.logo} alt={BRAND_NAME} className={styles.footerLogo} />
-              <p className={styles.footerTagline}>Cash home buyer in Oregon, Columbia, and Spartanburg County, South Carolina.</p>
+              <p className={styles.footerTagline}>Cash home buyer in Oregon, South Carolina, and North Carolina.</p>
             </div>
             <div className={styles.footerCol}>
               <h4>Sellers</h4>
@@ -96,6 +98,8 @@ export default function MarketingLayout() {
               <Link to="/we-buy-houses/columbia-sc" onClick={() => window.scrollTo(0, 0)}>Columbia city page</Link>
               <Link to="/south-carolina/spartanburg" onClick={() => window.scrollTo(0, 0)}>Spartanburg County</Link>
               <Link to="/we-buy-houses/spartanburg-sc" onClick={() => window.scrollTo(0, 0)}>Spartanburg city page</Link>
+              <Link to="/north-carolina" onClick={() => window.scrollTo(0, 0)}>North Carolina</Link>
+              <Link to="/we-buy-houses/greensboro-nc" onClick={() => window.scrollTo(0, 0)}>Greensboro</Link>
             </div>
             <div className={styles.footerCol}>
               <h4>Contact</h4>

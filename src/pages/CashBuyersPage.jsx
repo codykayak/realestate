@@ -12,6 +12,11 @@ const MARKETS = [
   { id: 'columbia-sc', label: 'Columbia SC' },
   { id: 'spartanburg-sc', label: 'Spartanburg SC' },
   { id: 'eugene-lane-or', label: 'Eugene / Lane County OR' },
+  { id: 'greensboro-nc', label: 'Greensboro / Guilford NC' },
+  { id: 'winston-salem-nc', label: 'Winston-Salem / Forsyth NC' },
+  { id: 'fayetteville-nc', label: 'Fayetteville / Cumberland NC' },
+  { id: 'rocky-mount-nc', label: 'Rocky Mount / Nash NC' },
+  { id: 'goldsboro-nc', label: 'Goldsboro / Wayne NC' },
 ];
 
 const ARV_RANGES = [
@@ -125,8 +130,8 @@ export default function CashBuyersPage() {
   return (
     <>
       <SeoHead
-        title={`Cash Buyer Deal Flow | Columbia, Spartanburg & Eugene | ${BRAND_NAME}`}
-        description="Join the MacroREI cash buyer list for off-market deal flow, distressed inventory alerts, and pre-foreclosure and tax-delinquent leads in Columbia SC, Spartanburg SC, and Eugene / Lane County OR."
+        title={`Cash Buyer Deal Flow | SC, NC & Oregon | ${BRAND_NAME}`}
+        description="Join the MacroREI cash buyer list for off-market deal flow, distressed inventory alerts, and pre-foreclosure and tax-delinquent leads in Columbia SC, Spartanburg SC, Eugene / Lane County OR, and North Carolina secondary markets."
         path="/cash-buyers"
         keywords="cash buyers Columbia SC, Spartanburg cash buyers, Eugene Oregon investors, off-market real estate deals, pre-foreclosure leads, tax delinquent leads"
         jsonLd={{
@@ -134,11 +139,16 @@ export default function CashBuyersPage() {
           '@type': 'WebPage',
           name: 'MacroREI Cash Buyer Deal Flow',
           url: `${SITE_URL}/cash-buyers`,
-          description: 'Cash buyer signup for off-market deal flow in Columbia SC, Spartanburg SC, and Eugene / Lane County OR.',
+          description: 'Cash buyer signup for off-market deal flow in Columbia SC, Spartanburg SC, Eugene / Lane County OR, and North Carolina.',
           about: [
             { '@type': 'City', name: 'Columbia, SC' },
             { '@type': 'City', name: 'Spartanburg, SC' },
             { '@type': 'City', name: 'Eugene, OR' },
+            { '@type': 'City', name: 'Greensboro, NC' },
+            { '@type': 'City', name: 'Winston-Salem, NC' },
+            { '@type': 'City', name: 'Fayetteville, NC' },
+            { '@type': 'City', name: 'Rocky Mount, NC' },
+            { '@type': 'City', name: 'Goldsboro, NC' },
           ],
         }}
       />
@@ -158,7 +168,7 @@ export default function CashBuyersPage() {
           <h1 className={styles.sectionTitle}>Get MacroREI Off-Market Deals</h1>
           <p className={styles.sectionSub}>
             Distressed inventory alerts, pre-foreclosure leads, and tax-delinquent opportunities
-            across Columbia SC, Spartanburg SC, and Eugene / Lane County OR.
+            across Columbia SC, Spartanburg SC, Eugene / Lane County OR, and North Carolina.
           </p>
           <div className={extra.ctaRow}>
             <a href="#signup" className={styles.offerBtnMid}>Join the Cash Buyer List →</a>
@@ -205,6 +215,10 @@ export default function CashBuyersPage() {
           <Link to="/we-buy-houses/eugene-or" className={extra.cityLinkCard}>
             <strong>Eugene / Lane County, OR</strong>
             <span>Eugene, Springfield, and Lane County</span>
+          </Link>
+          <Link to="/north-carolina" className={extra.cityLinkCard}>
+            <strong>North Carolina</strong>
+            <span>Greensboro, Winston-Salem, Fayetteville, Rocky Mount, Goldsboro</span>
           </Link>
         </div>
 
