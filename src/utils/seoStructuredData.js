@@ -21,6 +21,7 @@ export function organizationJsonLd() {
       { '@type': 'City', name: 'Columbia, SC' },
       { '@type': 'City', name: 'Spartanburg, SC' },
       { '@type': 'AdministrativeArea', name: 'Spartanburg County, South Carolina' },
+      { '@type': 'City', name: 'Eugene, OR' },
     ],
   };
 }

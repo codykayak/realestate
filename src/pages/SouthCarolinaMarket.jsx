@@ -341,6 +341,7 @@ export default function SouthCarolinaMarket() {
 
         <div className={extra.ctaRow}>
           <OfferLink className={styles.offerBtnMid}>Get My Cash Offer in Columbia →</OfferLink>
+          <Link to="/cash-buyers" className={styles.callBtnMid}>Cash buyer deal flow →</Link>
           <Link to="/" className={styles.callBtnMid}>Oregon markets →</Link>
         </div>
       </div>

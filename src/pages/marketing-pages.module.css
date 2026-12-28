@@ -201,6 +201,44 @@
   font-size: 15px;
 }
 
+.checkGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 10px;
+}
+
+.checkItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--nw-surface);
+  border: 1px solid var(--nw-border);
+  border-radius: 10px;
+  padding: 12px;
+  color: var(--nw-text);
+  font-size: 14px;
+}
+
+.fieldError {
+  color: #ff8a80;
+  font-size: 13px;
+  margin: 6px 0 0;
+}
+
+.confirmBox {
+  background: rgba(0, 200, 180, 0.08);
+  border: 1px solid var(--nw-border);
+  border-radius: 14px;
+  padding: 20px;
+  margin-top: 16px;
+  color: var(--nw-text);
+}
+
+.confirmBox p {
+  margin: 8px 0 0;
+  color: var(--nw-muted);
+}
+
 .resultGrid {
   display: grid;
   grid-template-columns: 1fr 1fr;

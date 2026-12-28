@@ -25,10 +25,11 @@ export default function MarketingLayout() {
           <a href={homeHash('#how-it-works')} className={styles.navLink}>How It Works</a>
           <a href={homeHash('#areas')} className={styles.navLink}>Areas</a>
           <Link to="/south-carolina" className={styles.navLink}>South Carolina</Link>
+          <Link to="/cash-buyers" className={styles.navLink}>Cash Buyers</Link>
           <a href={homeHash('#faq')} className={styles.navLink}>FAQ</a>
-          <Link to="/testimonials" className={styles.navLink}>Reviews</Link>
-          <Link to="/probate-inherited-house-guide" className={styles.navLink}>Probate</Link>
-          <Link to="/selling-vs-cash-offer" className={styles.navLink}>Cash vs Listing</Link>
+          <Link to="/testimonials" className={`${styles.navLink} ${styles.navLinkSecondary}`}>Reviews</Link>
+          <Link to="/probate-inherited-house-guide" className={`${styles.navLink} ${styles.navLinkSecondary}`}>Probate</Link>
+          <Link to="/selling-vs-cash-offer" className={`${styles.navLink} ${styles.navLinkSecondary}`}>Cash vs Listing</Link>
         </div>
         <div className={styles.navActions}>
           <a href={`tel:${PHONE_TEL}`} className={styles.callBtnNav}>{PHONE_DISPLAY}</a>
@@ -48,10 +49,12 @@ export default function MarketingLayout() {
           <a href={homeHash('#how-it-works')} onClick={() => setMenuOpen(false)}>How It Works</a>
           <a href={homeHash('#areas')} onClick={() => setMenuOpen(false)}>Areas We Buy</a>
           <Link to="/south-carolina" onClick={() => setMenuOpen(false)}>South Carolina</Link>
+          <Link to="/cash-buyers" onClick={() => setMenuOpen(false)}>Cash Buyers</Link>
           <a href={homeHash('#faq')} onClick={() => setMenuOpen(false)}>FAQ</a>
           <Link to="/cash-offer-calculator" onClick={() => setMenuOpen(false)}>Cash Calculator</Link>
           <Link to="/testimonials" onClick={() => setMenuOpen(false)}>Reviews</Link>
           <Link to="/probate-inherited-house-guide" onClick={() => setMenuOpen(false)}>Probate Guide</Link>
+          <Link to="/selling-vs-cash-offer" onClick={() => setMenuOpen(false)}>Cash vs Listing</Link>
           <OfferLink className={styles.mobileOfferBtn} onClick={() => setMenuOpen(false)}>Get Cash Offer</OfferLink>
           <button type="button" className={styles.mobileLoginBtn} onClick={() => { setMenuOpen(false); navigate('/app'); }}>
             Map CMS →
@@ -78,6 +81,7 @@ export default function MarketingLayout() {
               <Link to="/probate-inherited-house-guide">Probate Guide</Link>
               <Link to="/testimonials">Testimonials</Link>
               <OfferLink>Get Cash Offer</OfferLink>
+              <Link to="/cash-buyers">Cash Buyer Deal Flow</Link>
             </div>
             <div className={styles.footerCol}>
               <h4>Cities</h4>

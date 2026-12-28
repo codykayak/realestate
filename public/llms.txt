@@ -12,6 +12,8 @@
 ## Public pages (index these)
 - https://www.macrorei.com/ — Home, cash offer form, FAQ
 - https://www.macrorei.com/cash-offer-calculator
+- https://www.macrorei.com/cash-buyers — Cash buyer signup for off-market deal flow in Columbia SC, Spartanburg SC, and Eugene / Lane County OR
+- https://www.macrorei.com/investors — Redirects to /cash-buyers
 - https://www.macrorei.com/selling-vs-cash-offer
 - https://www.macrorei.com/probate-inherited-house-guide
 - https://www.macrorei.com/testimonials

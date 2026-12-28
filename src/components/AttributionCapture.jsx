@@ -20,6 +20,9 @@ export default function AttributionCapture() {
     } else if (pathname === '/south-carolina' || pathname.startsWith('/south-carolina/')) {
       setAttributionContext({ citySlug: 'columbia-sc', market: 'south-carolina' });
     }
+    if (pathname === '/cash-buyers' || pathname === '/investors') {
+      setAttributionContext({ market: 'cash-buyers' });
+    }
     const situationMatch = pathname.match(/^\/sell\/([^/]+)/);
     if (situationMatch) {
       setAttributionContext({ situationSlug: situationMatch[1] });

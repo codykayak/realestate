@@ -329,6 +329,7 @@ export default function SpartanburgMarket() {
 
         <div className={extra.ctaRow}>
           <OfferLink className={styles.offerBtnMid}>Get My Cash Offer in Spartanburg →</OfferLink>
+          <Link to="/cash-buyers" className={styles.callBtnMid}>Cash buyer deal flow →</Link>
           <Link to="/south-carolina" className={styles.callBtnMid}>Columbia / Richland market →</Link>
         </div>
       </div>

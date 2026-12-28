@@ -93,7 +93,10 @@ export default function CityWeBuyHouses() {
             local stats, and the buyer list.
           </p>
         )}
-        <OfferLink className={styles.offerBtnMid}>Get My Cash Offer in {city.name} →</OfferLink>
+        <div className={extra.ctaRow}>
+          <OfferLink className={styles.offerBtnMid}>Get My Cash Offer in {city.name} →</OfferLink>
+          <Link to="/cash-buyers" className={styles.callBtnMid}>Cash buyer deal flow →</Link>
+        </div>
       </div>
     </>
   );

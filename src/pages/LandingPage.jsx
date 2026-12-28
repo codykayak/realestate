@@ -165,8 +165,9 @@ export default function LandingPage() {
 
           <a href="#faq"       className={styles.navLink}>FAQ</a>
           <Link to="/south-carolina" className={styles.navLink}>South Carolina</Link>
-          <a href="#investors" className={styles.navLink}>Investors</a>
-          <a href="#alerts"    className={styles.navLink}>Get Alerts</a>
+          <Link to="/cash-buyers" className={styles.navLink}>Cash Buyers</Link>
+          <a href="#investors" className={`${styles.navLink} ${styles.navLinkSecondary}`}>Investors</a>
+          <a href="#alerts"    className={`${styles.navLink} ${styles.navLinkSecondary}`}>Get Alerts</a>
         </div>
         <div className={styles.navActions}>
           <a href="tel:+15413212630" className={styles.callBtnNav}>
@@ -190,6 +191,7 @@ export default function LandingPage() {
             <a key={href} href={href} onClick={() => setMenuOpen(false)}>{label}</a>
           ))}
           <Link to="/south-carolina" onClick={() => setMenuOpen(false)}>South Carolina</Link>
+          <Link to="/cash-buyers" onClick={() => setMenuOpen(false)}>Cash Buyers</Link>
           {/* Cities submenu in mobile */}
           <div className={styles.mobileCitiesSection}>
             <p className={styles.mobileCitiesLabel}>Cities We Buy In</p>
@@ -672,6 +674,7 @@ export default function LandingPage() {
             </div>
             <div className={styles.footerCol}>
               <h4>Investors</h4>
+              <Link to="/cash-buyers">Cash Buyer Deal Flow</Link>
               <a href="#investor-signup">Join the Network</a>
               <a href="/app">Map CMS</a>
               <a href="#alerts">Deal Alerts</a>
